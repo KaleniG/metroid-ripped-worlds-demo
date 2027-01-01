@@ -43,7 +43,7 @@ Usage: metroid-ripped-worlds-demo [command]
 
   choose             ask whether to start it in full screen or in a window (default)
   play               start it in full screen
-  window [SIZE]      start it in a window; SIZE is 1280x960 if you don't say
+  window [SIZE]      start it in a window; SIZE is 640x480 if you don't say
   install [FILE]     set everything up; FILE is "Metroid Ripped Worlds.7z",
                      or a folder with the files that are in it
   menu               add the game to your app menu (not needed on NixOS)
@@ -296,7 +296,7 @@ cmd_choose() {
       --text="How do you want to play?" --ok-label="Full Screen" --cancel-label="Cancel" \
       --extra-button="Small Window" 2>/dev/null)" || result=$?
     if [ "$answer" = "Small Window" ]; then
-      window="1280x960"
+      window="640x480"
     elif [ "$result" = 1 ]; then
       return
     fi # anything else: full screen, also if the question didn't work
@@ -344,8 +344,8 @@ case "${1:-choose}" in
   choose) cmd_choose ;;
   play) cmd_play ;;
   window)
-    window="${2:-1280x960}"
-    [[ "$window" =~ ^[0-9]+x[0-9]+$ ]] || die "the size should look like 1280x960"
+    window="${2:-640x480}"
+    [[ "$window" =~ ^[0-9]+x[0-9]+$ ]] || die "the size should look like 640x480"
     cmd_play
     ;;
   install) cmd_install "${2:-}" ;;
